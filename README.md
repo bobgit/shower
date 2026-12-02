@@ -26,6 +26,8 @@ This is a pastebin running on Cloudflare workers. Try it on [shz.al](https://shz
 
 ## Deploy
 
+> 中文部署说明（当前账号的实际配置、wrangler 命令与排错）：[doc/DEPLOY_CN.md](doc/DEPLOY_CN.md)
+
 You are free to deploy the pastebin on your own domain if you host your domain on Cloudflare.
 
 1. Install `node` and `pnpm`.

@@ -58,7 +58,7 @@ export function PasteInputPanel({
     if (file) {
       const [ok, msg] = verifyFileSize(file.size, config, maxFileSize)
       if (!ok) {
-        showModal("File too large", msg)
+        showModal("文件过大", msg)
         // also reset the underlying input so picking the same file again re-triggers onChange
         if (fileInput.current) fileInput.current.value = ""
         return
@@ -80,7 +80,7 @@ export function PasteInputPanel({
     const file = renamePastedFile(files[0])
     const [ok, msg] = verifyFileSize(file.size, config, maxFileSize)
     if (!ok) {
-      showModal("File too large", msg)
+      showModal("文件过大", msg)
       return
     }
     setPastedFile({ file, count: files.length })
@@ -113,7 +113,7 @@ export function PasteInputPanel({
   return (
     <div className={isFullscreen ? `fixed inset-0 z-50 flex flex-col bg-background p-3 ${tst}` : "contents"}>
       <Card
-        aria-label="Pastebin editor panel"
+        aria-label="粘贴板编辑面板"
         classNames={cardOverrides}
         className={isFullscreen ? fill : className}
         {...rest}
@@ -152,7 +152,7 @@ export function PasteInputPanel({
             }}
           >
             {/*Possibly a bug of chrome, but Tab sometimes has a transient unexpected scrollbar when resizing*/}
-            <Tab key={"edit"} title="Edit" className={`overflow-hidden ${fill}`}>
+            <Tab key={"edit"} title="编辑" className={`overflow-hidden ${fill}`}>
               <div
                 className={`relative ${fill}`}
                 onDrop={onDrop}
@@ -178,7 +178,7 @@ export function PasteInputPanel({
                   filename={state.editFilename}
                   setFilename={(name) => onStateChange({ ...state, editFilename: name })}
                   disabled={isPasteLoading}
-                  placeholder={isPasteLoading ? "Loading..." : "Edit your paste here"}
+                  placeholder={isPasteLoading ? "加载中…" : "在这里粘贴你的内容"}
                   onCtrlEnter={onCtrlEnter}
                   isFullscreen={isFullscreen}
                   onLeaveFullscreen={() => setFullscreen(false)}
@@ -191,13 +191,13 @@ export function PasteInputPanel({
                     }
                     aria-hidden="true"
                   >
-                    <div className="text-2xl my-2 font-bold">Drop file here</div>
-                    <p className="text-1xl text-foreground-500">Release to upload as file</p>
+                    <div className="text-2xl my-2 font-bold">将文件拖到这里</div>
+                    <p className="text-1xl text-foreground-500">松开即可作为文件上传</p>
                   </div>
                 )}
               </div>
             </Tab>
-            <Tab key="file" title="File" className={fill}>
+            <Tab key="file" title="文件" className={fill}>
               <div
                 className={
                   `w-full rounded-xl flex flex-col items-center justify-center cursor-pointer relative ${tst}` +
@@ -205,7 +205,7 @@ export function PasteInputPanel({
                   (isDragged ? " bg-primary-100" : " bg-primary-50")
                 }
                 role="button"
-                aria-label="Select file"
+                aria-label="选择文件"
                 onDrop={onDrop}
                 onDragEnter={() => setDragged(true)}
                 onDragLeave={() => setDragged(false)}
@@ -216,18 +216,18 @@ export function PasteInputPanel({
                 onClick={() => fileInput.current?.click()}
               >
                 <div className="text-2xl my-2 font-bold px-4 text-center break-all">
-                  {state.file !== null ? state.file.name : "Select File"}
+                  {state.file !== null ? state.file.name : "选择文件"}
                 </div>
                 <p className={`text-1xl text-foreground-500 ${tst} relative`}>
                   <span>
                     {state.file !== null
-                      ? `${formatSize(state.file.size)} · Click or drag to replace`
-                      : "Click or drag & drop file here"}
+                      ? `${formatSize(state.file.size)} · 点击或拖入以替换`
+                      : "点击或拖拽文件到这里"}
                   </span>
                 </p>
                 {state.file && (
                   <XIcon
-                    aria-label="Remove file"
+                    aria-label="移除文件"
                     role="button"
                     className={`h-6 inline absolute top-2 right-2 text-red-400 ${tst}`}
                     onClick={(e) => {

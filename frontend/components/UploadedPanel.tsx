@@ -47,20 +47,20 @@ function makeDecryptionUrl(url: string, key?: string): string {
 }
 
 const RAW_URL_FLAGS: { syntax: string; desc: string }[] = [
-  { syntax: "?mime=…", desc: "Override the Content-Type" },
-  { syntax: "?a", desc: "Force download (Content-Disposition: attachment)" },
-  { syntax: ".png", desc: "Append an extension to hint MIME type" },
-  { syntax: "/foo.txt", desc: "Append a filename for the downloaded file" },
+  { syntax: "?mime=…", desc: "覆盖 Content-Type" },
+  { syntax: "?a", desc: "强制下载（Content-Disposition: attachment）" },
+  { syntax: ".png", desc: "追加扩展名以提示 MIME 类型" },
+  { syntax: "/foo.txt", desc: "为下载文件追加文件名" },
 ]
 
 const HTML_URL_FLAGS: { syntax: string; desc: string }[] = [
-  { syntax: ".svg", desc: "Append an extension to render as SVG or XML instead of HTML" },
-  { syntax: "?mime=…", desc: "Override the Content-Type of the rendered paste" },
+  { syntax: ".svg", desc: "追加扩展名，改为按 SVG 或 XML 渲染" },
+  { syntax: "?mime=…", desc: "覆盖渲染页面的 Content-Type" },
 ]
 
 const DISPLAY_URL_FLAGS: { syntax: string; desc: string }[] = [
-  { syntax: "?lang=js", desc: "Override syntax highlighting language" },
-  { syntax: "/foo.txt", desc: "Append a filename — shown in the header and used as the download name" },
+  { syntax: "?lang=js", desc: "覆盖语法高亮语言" },
+  { syntax: "/foo.txt", desc: "追加文件名——显示在页头，并作为下载文件名" },
 ]
 
 function InfoTooltip({ children }: { children: React.ReactNode }) {
@@ -68,7 +68,7 @@ function InfoTooltip({ children }: { children: React.ReactNode }) {
     <Tooltip content={<div className="px-1 py-1 text-small max-w-[22rem]">{children}</div>}>
       <button
         type="button"
-        aria-label="More information"
+        aria-label="更多信息"
         className="inline-flex items-center ml-1 text-default-400 hover:text-default-600 focus:outline-none focus-visible:ring-1 focus-visible:ring-default-400 rounded"
       >
         <InfoIcon className="size-3" />
@@ -83,7 +83,7 @@ function UrlTooltip({ desc, flags }: { desc?: React.ReactNode; flags?: { syntax:
       {desc && <div className={flags ? "mb-2" : ""}>{desc}</div>}
       {flags && (
         <>
-          <div className="font-medium mb-1">Options:</div>
+          <div className="font-medium mb-1">可用参数：</div>
           <div className="flex flex-col gap-1">
             {flags.map((f) => (
               <div key={f.syntax} className="flex flex-row gap-2 items-baseline">
@@ -143,25 +143,25 @@ export function UploadedPanel({
 
   const markdownUrlField = (pasteResponse: PasteResponse) =>
     urlInput(
-      "Markdown URL",
+      "Markdown 链接",
       makeKeyedUrl(withPathPrefix(pasteResponse.url, "/a"), encryptionKey),
       <InfoTooltip>
-        Render the paste as GitHub-flavored markdown (with code highlighting and LaTeX).
-        {encryptionKey && " The paste is decrypted and rendered in the browser."}
+        按 GitHub 风格 Markdown 渲染（支持代码高亮与 LaTeX）。
+        {encryptionKey && " 内容会在浏览器端解密后渲染。"}
       </InfoTooltip>,
       isEncrypted,
     )
 
   const htmlUrlField = (pasteResponse: PasteResponse) =>
     urlInput(
-      "HTML URL",
+      "HTML 链接",
       makeKeyedUrl(withPathPrefix(pasteResponse.url, "/h"), encryptionKey),
       <UrlTooltip
         desc={
           <>
-            Render the paste as a web page, in a sandbox below a header naming this site. The raw URL never renders
+            把内容当作网页渲染，显示在沙箱内、页头标注本站名称。原始链接永远不会渲染为
             HTML.
-            {encryptionKey && " The paste is decrypted and rendered in the browser."}
+            {encryptionKey && " 内容会在浏览器端解密后渲染。"}
           </>
         }
         flags={HTML_URL_FLAGS}
@@ -172,13 +172,13 @@ export function UploadedPanel({
   // an encrypted paste's raw content is ciphertext, of little use to most, so it goes under "More"
   const rawUrlField = (pasteResponse: PasteResponse) =>
     urlInput(
-      isEncrypted ? "Raw URL (encrypted)" : "Raw URL",
+      isEncrypted ? "原始链接（已加密）" : "原始链接",
       pasteResponse.url,
       <UrlTooltip
         desc={
           isEncrypted
-            ? "Returns the raw paste content — encrypted, since this paste uses client-side encryption. Decrypt it yourself with the key."
-            : "Returns the raw paste content directly, with the inferred Content-Type."
+            ? "直接返回原始内容——由于启用了客户端加密，这里返回的是密文，请用密钥自行解密。"
+            : "直接返回原始内容，Content-Type 按推断结果设置。"
         }
         flags={RAW_URL_FLAGS}
       />,
@@ -186,18 +186,18 @@ export function UploadedPanel({
 
   return (
     <Card classNames={mergeClasses({ base: tst }, { base: className })} {...rest}>
-      <CardHeader className="text-2xl pl-4 pb-2">Uploaded Paste</CardHeader>
+      <CardHeader className="text-2xl pl-4 pb-2">已上传的内容</CardHeader>
       <Divider />
       <CardBody>
         {isLoading ? (
           <div className="w-full flex flex-col items-center justify-center gap-2 py-4">
             <CircularProgress
-              aria-label={"Loading..."}
+              aria-label={"加载中…"}
               value={loadingProgress ? (100 * loadingProgress.doneBytes) / Math.max(loadingProgress.totalBytes, 1) : 50}
             />
             {loadingProgress && (
               <span className="text-sm text-foreground-500 tabular-nums">
-                Uploaded {formatSize(loadingProgress.doneBytes)} / {formatSize(loadingProgress.totalBytes)}
+                已上传 {formatSize(loadingProgress.doneBytes)} / {formatSize(loadingProgress.totalBytes)}
               </span>
             )}
             {onCancel && (
@@ -211,16 +211,16 @@ export function UploadedPanel({
             <>
               <Input
                 {...inputProps}
-                label={"Display URL"}
+                label={"展示链接"}
                 labelExtra={
                   <UrlTooltip
                     desc={
                       <>
-                        Browser-friendly view with syntax highlighting.
+                        适合浏览器查看的页面，带语法高亮。
                         {encryptionKey && (
                           <>
                             {" "}
-                            The decryption key sits after the <code className="font-mono">#</code> in the URL and is
+                            解密密钥位于链接中 <code className="font-mono">#</code> in the URL and is
                             never sent to the server — it stays in the browser for client-side decryption.
                           </>
                         )}
@@ -236,7 +236,7 @@ export function UploadedPanel({
                   <div className="flex flex-row">
                     <QRCodeWidget
                       className={encryptionKey ? `${copyWidgetClassNames} hover:bg-success-100` : copyWidgetClassNames}
-                      label={"Display URL"}
+                      label={"展示链接"}
                       getContent={() => makeDecryptionUrl(pasteResponse.url, encryptionKey)}
                     />
                     <CopyWidget
@@ -250,11 +250,11 @@ export function UploadedPanel({
               {isHtml && htmlUrlField(pasteResponse)}
               {!isEncrypted && rawUrlField(pasteResponse)}
               {urlInput(
-                "Manage URL",
+                "管理链接",
                 pasteResponse.manageUrl,
-                <InfoTooltip>Use this URL to update or delete the paste later. Keep it private.</InfoTooltip>,
+                <InfoTooltip>之后用这个链接更新或删除内容，请妥善保管。</InfoTooltip>,
               )}
-              <Input {...inputProps} label={"Expiration"} value={new Date(pasteResponse.expireAt).toLocaleString()} />
+              <Input {...inputProps} label={"有效期"} value={new Date(pasteResponse.expireAt).toLocaleString()} />
 
               <button
                 type="button"
@@ -267,7 +267,7 @@ export function UploadedPanel({
                 }
               >
                 <ChevronDownIcon aria-hidden="true" className={`w-4 h-4 ${tst} ${moreOpen ? "" : "-rotate-90"}`} />
-                <span>More</span>
+                <span>更多</span>
               </button>
 
               {moreOpen && (
@@ -278,15 +278,15 @@ export function UploadedPanel({
                   {!isEncrypted &&
                     isUrlPaste &&
                     urlInput(
-                      "Shortener URL",
+                      "短链跳转链接",
                       withPathPrefix(pasteResponse.url, "/u"),
-                      <InfoTooltip>The paste body is a URL — this endpoint redirects (302) to it.</InfoTooltip>,
+                      <InfoTooltip>内容本身是一个 URL——此接口会 302 跳转到它。</InfoTooltip>,
                     )}
                   {urlInput(
-                    "Metadata URL",
+                    "元数据链接",
                     withPathPrefix(pasteResponse.url, "/m"),
                     <InfoTooltip>
-                      Get paste metadata (size, timestamps, filename, encryption scheme, ...) as JSON.
+                      以 JSON 返回元数据（大小、时间、文件名、加密方案等）。
                     </InfoTooltip>,
                   )}
                 </div>

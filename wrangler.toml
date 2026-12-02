@@ -1,7 +1,7 @@
-name = "pb"
+name = "shower"
 compatibility_date = "2025-04-24"
 
-workers_dev = false
+workers_dev = true
 main = "worker/index.ts"
 
 [[rules]]
@@ -39,34 +39,34 @@ enabled = true
 # lines below are what you should modify
 #----------------------------------------
 
-[[routes]]
-# Refer to https://developers.cloudflare.com/workers/wrangler/configuration/#routes
-pattern = "shz.al"
-custom_domain = true
+# 使用 workers.dev 子域名发布；如需绑定自己的域名，取消下面注释并修改 pattern
+# [[routes]]
+# pattern = "your-domain.example.com"
+# custom_domain = true
 
 [[kv_namespaces]]
 binding = "PB"  # do not touch this
-id = "435f8959b9de485ea48751ba557d90f5"  # id of your KV namespace
+id = "21362e760d1541a39dc2ea0c0d7c28d0"  # shower-pb KV namespace
 
 [[r2_buckets]]
 binding = "R2"  # do not touch this
-bucket_name = "pb-shz-al"  # bucket name of your R2 bucket
+bucket_name = "shower-pb"  # bucket name of your R2 bucket
 
 [vars]
 # must be consistent with your routes
-DEPLOY_URL = "https://shz.al"
+DEPLOY_URL = "https://shower.baibobmail.workers.dev"
 
 # url to repo, displayed in the index page
-REPO = "https://github.com/SharzyL/pastebin-worker"
+REPO = "https://github.com/bobgit/shower"
 
 # the page title displayed in index page
-INDEX_PAGE_TITLE = "Pastebin Worker"
+INDEX_PAGE_TITLE = "Shower Pastebin"
 
 # the name displayed in TOS
-TOS_MAINTAINER = "Sharzy"
+TOS_MAINTAINER = "bob"
 
 # the email displayed in TOS
-TOS_MAIL = "pb@shz.al"
+TOS_MAIL = "baibobmail@gmail.com"
 
 # Cache-Control max-age for static pages
 CACHE_STATIC_PAGE_AGE = 7200

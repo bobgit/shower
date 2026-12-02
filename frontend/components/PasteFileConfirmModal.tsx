@@ -48,13 +48,13 @@ export function PasteFileConfirmModal({ pasted, currentFile, onConfirm, onCancel
 
   return (
     <Modal isOpen={pasted !== null} onClose={onCancel}>
-      <ModalContent role="dialog" aria-modal="true" aria-label="Use pasted file">
-        <ModalHeader>Use pasted file?</ModalHeader>
+      <ModalContent role="dialog" aria-modal="true" aria-label="使用粘贴的文件">
+        <ModalHeader>使用粘贴的文件？</ModalHeader>
         {/* items-center keeps the image at its own aspect ratio, so its corners round */}
         {file && (
           <ModalBody className="flex flex-col items-center gap-2 text-center">
             {previewUrl && (
-              <img src={previewUrl} alt="Pasted image preview" className="max-w-full max-h-48 rounded-lg" />
+              <img src={previewUrl} alt="粘贴的图片预览" className="max-w-full max-h-48 rounded-lg" />
             )}
             <div>
               <p className="text-foreground break-all font-medium">{file.name}</p>
@@ -63,16 +63,16 @@ export function PasteFileConfirmModal({ pasted, currentFile, onConfirm, onCancel
                 {file.type && ` · ${file.type}`}
               </p>
             </div>
-            {currentFile && <p>This replaces the selected file {currentFile.name}.</p>}
-            {pasted.count > 1 && <p>The clipboard holds {pasted.count} files; only the first is used.</p>}
+            {currentFile && <p>这会替换已选择的文件 {currentFile.name}.</p>}
+            {pasted.count > 1 && <p>剪贴板中有 {pasted.count} 个文件，只会使用第一个。</p>}
           </ModalBody>
         )}
         <ModalFooter>
           <Button variant="ghost" onPress={onCancel}>
-            Cancel
+            取消
           </Button>
           <Button variant="solid" autoFocus onPress={() => file && onConfirm(file)}>
-            Use as paste
+            用作内容
           </Button>
         </ModalFooter>
       </ModalContent>

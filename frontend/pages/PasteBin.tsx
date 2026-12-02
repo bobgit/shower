@@ -85,7 +85,7 @@ export function PasteBin({ config }: { config: Env }) {
         try {
           const headResp = await fetch(pasteUrl, { method: "HEAD" })
           if (!headResp.ok) {
-            await handleFailedResp(`Error on Fetching ${pasteUrl}`, headResp)
+            await handleFailedResp(`拉取 ${pasteUrl} 失败`, headResp)
             return
           }
           const contentType = headResp.headers.get("Content-Type")
@@ -104,7 +104,7 @@ export function PasteBin({ config }: { config: Env }) {
 
           const resp = await fetch(pasteUrl)
           if (!resp.ok) {
-            await handleFailedResp(`Error on Fetching ${pasteUrl}`, resp)
+            await handleFailedResp(`拉取 ${pasteUrl} 失败`, resp)
             return
           }
 
@@ -121,7 +121,7 @@ export function PasteBin({ config }: { config: Env }) {
             editFilename: pasteFilename,
           })
         } catch (e) {
-          handleError(`Error on Fetching ${pasteUrl}`, e as Error)
+          handleError(`拉取 ${pasteUrl} 失败`, e as Error)
         }
       })
     }
@@ -147,7 +147,7 @@ export function PasteBin({ config }: { config: Env }) {
         setPasteSetting({ ...pasteSetting, uploadKind: "manage", manageUrl: uploaded.manageUrl })
       } catch (e) {
         if ((e as Error).name !== "AbortError") {
-          handleError("Error on Uploading Paste", e as Error)
+          handleError("上传失败", e as Error)
         }
       } finally {
         if (uploadAbortRef.current === controller) uploadAbortRef.current = null
@@ -164,14 +164,14 @@ export function PasteBin({ config }: { config: Env }) {
       try {
         const resp = await fetch(pasteSetting.manageUrl, { method: "DELETE" })
         if (resp.ok) {
-          showModal("Deleted Successfully", "It may takes 60 seconds for the deletion to propagate to the world")
+          showModal("删除成功", "删除最多可能需要 60 秒才会在全球生效")
           setPasteResponse(undefined)
           setPasteSetting({ ...pasteSetting, uploadKind: "short", manageUrl: "" })
         } else {
-          await handleFailedResp("Error on Delete Paste", resp)
+          await handleFailedResp("删除失败", resp)
         }
       } catch (e) {
-        handleError("Error on Delete Paste", e as Error)
+        handleError("删除失败", e as Error)
       }
     })
   }
@@ -215,30 +215,30 @@ export function PasteBin({ config }: { config: Env }) {
         <DarkModeToggle modeSelection={modeSelection} setModeSelection={setModeSelection} />
       </div>
       <p className="my-2">
-        A pastebin running on Cloudflare Workers. It now has{" "}
+        一个运行在 Cloudflare Workers 上的粘贴板，现已支持{" "}
         <Link className={tst} href={`${config.DEPLOY_URL}${LIVE_PAGE_PATH}`}>
-          live mode
+          实时模式
         </Link>
         .
       </p>
       <p className="my-2">
-        <b>Usage</b>: paste text, or drop or paste a file, then share the returned URL. You can also use{" "}
+        <b>用法</b>：粘贴文本，或拖入／粘贴文件，然后分享返回的链接。你也可以使用{" "}
         <Link className={tst} href={`${config.DEPLOY_URL}/doc/curl`}>
           curl
         </Link>
-        {", the "}
+        {"、 "}
         <Link className={tst} href={`${config.DEPLOY_URL}/doc/api`}>
           HTTP API
         </Link>
-        {", or as an "}
+        {"，或作为 "}
         <Link className={tst} href={`${config.DEPLOY_URL}/doc/skill.md`}>
-          AI agent skill
+          AI 智能体技能
         </Link>
         .
       </p>
       <p className="my-2">
-        <b>Warning</b>: Only for temporary share <b>(max {getMaxExpirationReadable(config)})</b>. Files could be deleted
-        without notice!
+        <b>注意</b>：仅用于临时分享 <b>（最长 {getMaxExpirationReadable(config)}）</b>。文件可能被删除
+        且不另行通知。
       </p>
     </div>
   )
@@ -261,14 +261,14 @@ export function PasteBin({ config }: { config: Env }) {
         type="button"
         onClick={onStartUpload}
         disabled={uploadDisabled}
-        title="Ctrl+Enter in the editor"
+        title="在编辑器中按 Ctrl+Enter 上传"
         className={uploadClass}
       >
-        {isManageMode ? "Update" : "Upload"}
+        {isManageMode ? "更新" : "上传"}
       </button>
       {isManageMode && (
         <button type="button" onClick={onStartDelete} disabled={deleteDisabled} className={deleteClass}>
-          Delete
+          删除
         </button>
       )}
     </div>
@@ -278,11 +278,11 @@ export function PasteBin({ config }: { config: Env }) {
     <footer className="px-3 my-4 text-center">
       <p>
         <Link href={`${config.DEPLOY_URL}/doc/tos`} className={`d-inline-block ${tst}`}>
-          Terms & Conditions
+          服务条款
         </Link>
         {" / "}
         <Link href={config.REPO} className={`d-inline-block ${tst}`}>
-          Repository
+          源码仓库
         </Link>
       </p>
     </footer>

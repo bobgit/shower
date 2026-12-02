@@ -18,13 +18,13 @@ export function verifyFileSize(
   max: number | null = parseSize(config.R2_MAX_ALLOWED),
 ): [boolean, string] {
   if (max === null || size <= max) return [true, ""]
-  return [false, `File too large (${formatSize(size)} > ${formatSize(max)})`]
+  return [false, `文件过大（${formatSize(size)} > ${formatSize(max)}）`]
 }
 
 export function formatSize(size: number): string {
   if (!size) return "0"
   if (size < 1024) {
-    return `${size} Bytes`
+    return `${size} 字节`
   } else if (size < 1024 * 1024) {
     return `${(size / 1024).toFixed(2)} KB`
   } else if (size < 1024 * 1024 * 1024) {
@@ -42,15 +42,15 @@ export function verifyManageUrl(url: string, config: Env): [boolean, string] {
   try {
     const url_parsed = new URL(url)
     if (url_parsed.origin !== config.DEPLOY_URL) {
-      return [false, `URL should starts with ${config.DEPLOY_URL}`]
+      return [false, `链接应以 ${config.DEPLOY_URL} 开头`]
     } else if (!url_parsed.pathname.includes(PASSWD_SEP)) {
-      return [false, `URL should contain a colon`]
+      return [false, `链接中应包含冒号`]
     } else {
       return [true, ""]
     }
   } catch (e) {
     if (e instanceof TypeError) {
-      return [false, "Invalid URL"]
+      return [false, "无效链接"]
     } else {
       throw e
     }

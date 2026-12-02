@@ -29,22 +29,22 @@ interface PasteSettingPanelProps extends CardProps {
 }
 
 const URL_KIND_OPTIONS: { value: UploadKind; label: string }[] = [
-  { value: "short", label: "short" },
-  { value: "long", label: "long" },
-  { value: "custom", label: "custom" },
-  { value: "manage", label: "manage" },
+  { value: "short", label: "短链接" },
+  { value: "long", label: "长链接" },
+  { value: "custom", label: "自定义" },
+  { value: "manage", label: "管理" },
 ]
 
 function urlKindDescription(kind: UploadKind): string {
   switch (kind) {
     case "short":
-      return `Random ${PASTE_NAME_LEN}-character name`
+      return `随机 ${PASTE_NAME_LEN} 位字符的链接名`
     case "long":
-      return `Random ${PRIVATE_PASTE_NAME_LEN}-character name`
+      return `随机 ${PRIVATE_PASTE_NAME_LEN} 位字符的私密链接名`
     case "custom":
-      return "Pick your own name (prefixed with ~)"
+      return "自定义链接名（以 ~ 开头）"
     case "manage":
-      return "Update or delete an existing paste"
+      return "更新或删除已有的内容"
   }
 }
 
@@ -79,25 +79,25 @@ function customNameUI(name: string, availability: NameAvailability): CustomNameU
     case "checking":
       return {
         isInvalid: false,
-        description: "Checking availability…",
+        description: "正在检查可用性…",
         endContent: <SpinnerIcon className="size-4 text-default-400" aria-label="Checking availability" />,
       }
     case "available":
       return {
         isInvalid: false,
-        successMessage: "Name available",
-        endContent: <CheckIcon className="size-4 text-success" aria-label="Name available" />,
+        successMessage: "名称可用",
+        endContent: <CheckIcon className="size-4 text-success" aria-label="名称可用" />,
       }
     case "taken":
       return {
         isInvalid: true,
-        errorMessage: "Name already taken",
+        errorMessage: "名称已被占用",
         endContent: <XIcon className="size-4 text-danger" aria-label="Name taken" />,
       }
     case "error":
       return {
         isInvalid: false,
-        warningMessage: `Could not check availability: ${availability.message}`,
+        warningMessage: `无法检查可用性：${availability.message}`,
         endContent: <QuestionMarkCircleIcon className="size-4 text-yellow-600" aria-label="Availability unknown" />,
       }
   }
@@ -113,13 +113,13 @@ export function PanelSettingsPanel({
 }: PasteSettingPanelProps) {
   return (
     <Card aria-label="Pastebin setting panel" classNames={cardOverrides} {...rest}>
-      <CardHeader className="text-2xl pl-4 pb-2">Settings</CardHeader>
+      <CardHeader className="text-2xl pl-4 pb-2">设置</CardHeader>
       <Divider className={tst} />
       <CardBody>
         <div className="gap-4 flex flex-row">
           <Input
             type="text"
-            label="Expiration"
+            label="有效期"
             classNames={{
               base: "basis-40",
               ...inputOverrides,
@@ -134,12 +134,12 @@ export function PanelSettingsPanel({
           />
           <Input
             type="password"
-            label="Password"
+            label="密码"
             labelExtra={
               <Tooltip
                 content={
                   <div className="px-1 py-1 text-small max-w-[18rem]">
-                    Used to update/delete your paste. Randomly generated if left empty.
+                    用于更新或删除你的内容；留空则自动随机生成。
                   </div>
                 }
               >
@@ -159,7 +159,7 @@ export function PanelSettingsPanel({
               base: "flex-1",
               ...inputOverrides,
             }}
-            placeholder={"Generated randomly"}
+            placeholder={"自动随机生成"}
             isInvalid={!verifyPassword(setting.password)[0]}
             errorMessage={verifyPassword(setting.password)[1]}
           />
@@ -167,7 +167,7 @@ export function PanelSettingsPanel({
         <Divider className={`my-4 ${tst}`} />
         <div className="pl-1">
           <div className="flex flex-row items-center flex-wrap gap-x-2 gap-y-2 text-sm">
-            <span className="text-default-700">Use</span>
+            <span className="text-default-700">使用</span>
             <div
               role="radiogroup"
               aria-label="URL kind"
@@ -185,7 +185,7 @@ export function PanelSettingsPanel({
                         <div>{urlKindDescription(opt.value)}</div>
                         {urlKindExample(opt.value, config.DEPLOY_URL) && (
                           <div className="mt-1 font-mono text-xs opacity-80 break-all">
-                            e.g. {urlKindExample(opt.value, config.DEPLOY_URL)}
+                            示例：{urlKindExample(opt.value, config.DEPLOY_URL)}
                           </div>
                         )}
                       </div>
@@ -243,7 +243,7 @@ export function PanelSettingsPanel({
               className="mt-2"
               isInvalid={!verifyManageUrl(setting.manageUrl, config)[0]}
               errorMessage={verifyManageUrl(setting.manageUrl, config)[1]}
-              placeholder="Manage URL"
+              placeholder="管理链接"
             />
           )}
         </div>
@@ -254,12 +254,12 @@ export function PanelSettingsPanel({
             isSelected={setting.doEncrypt}
             onValueChange={(v) => onSettingChange({ ...setting, doEncrypt: v })}
           >
-            Client-side encryption
+            客户端加密
           </Switch>
           <span className="ml-2 text-default-500">
             (
             <Link href={`${config.DEPLOY_URL}/doc/paste-crypto`} className={tst}>
-              How it works
+              工作原理
             </Link>
             )
           </span>

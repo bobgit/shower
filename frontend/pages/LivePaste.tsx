@@ -24,10 +24,10 @@ import "../style.css"
 const CHANNEL_ID_TITLE_CHARS = 8
 
 const statusText: Record<LiveStatus, string> = {
-  connecting: "Connecting",
-  open: "Connected",
-  reconnecting: "Reconnecting",
-  error: "Error",
+  connecting: "连接中",
+  open: "已连接",
+  reconnecting: "重连中",
+  error: "错误",
 }
 
 const statusColor: Record<LiveStatus, string> = {
@@ -82,9 +82,9 @@ export function LivePaste({ config }: { config: Env }) {
 
   // the channel id rather than the secret, which must not end up in window titles
   useEffect(() => {
-    const base = `${config.INDEX_PAGE_TITLE} / Live`
+    const base = `${config.INDEX_PAGE_TITLE} / 实时`
     document.title = channel.channelId
-      ? `${base} (Channel ${channel.channelId.slice(0, CHANNEL_ID_TITLE_CHARS)})`
+      ? `${base} （频道 ${channel.channelId.slice(0, CHANNEL_ID_TITLE_CHARS)})`
       : base
   }, [config.INDEX_PAGE_TITLE, channel.channelId])
 
@@ -113,7 +113,7 @@ export function LivePaste({ config }: { config: Env }) {
           state === sentState ? { ...state, editContent: "", editFilename: undefined, file: null } : state,
         ),
       )
-      .catch((e: Error) => handleError("Error on Sending Message", e))
+      .catch((e: Error) => handleError("发送失败", e))
       .finally(() => setSending(false))
   }
 
@@ -129,20 +129,20 @@ export function LivePaste({ config }: { config: Env }) {
           <Link href={config.DEPLOY_URL} className={tst}>
             {config.INDEX_PAGE_TITLE}
           </Link>
-          {" / Live"}
+          {" / 实时"}
         </h1>
         <DarkModeToggle modeSelection={modeSelection} setModeSelection={setModeSelection} />
       </div>
       <p className="my-2">
-        Everyone with the channel link can post here, and posts show up on every open page immediately. Posts are
-        encrypted and not visible to the server. (
+        任何拿到频道链接的人都能在这里发言，消息会立即出现在所有打开此页面的设备上。内容经过加密，
+        服务器也无法查看。（
         <Link href={`${config.DEPLOY_URL}/doc/live-crypto`} className={tst}>
           How it works
         </Link>
         )
       </p>
       <p className="my-2">
-        <b>Warning</b>: Nothing is stored. Your posts are only visible to those who have this page open.
+        <b>注意</b>：不保存任何内容。你的消息只会被当前打开此页面的人看到。
       </p>
     </div>
   )
@@ -165,11 +165,11 @@ export function LivePaste({ config }: { config: Env }) {
         showModal={showModal}
         maxFileSize={LIVE_MAX_BODY_BYTES}
       />
-      <Card aria-label="Live post settings and channel" classNames={cardOverrides} className="mt-4">
+      <Card aria-label="实时消息设置与频道" classNames={cardOverrides} className="mt-4">
         <CardBody>
           <div className="flex items-end gap-2">
             <Input
-              label="Channel link"
+              label="频道链接"
               labelExtra={
                 // plain inline text, so it wraps like a sentence on narrow screens
                 <span className="ml-3" role="status">
@@ -180,11 +180,11 @@ export function LivePaste({ config }: { config: Env }) {
                   {channel.status === "open" && (
                     <>
                       {" · "}
-                      {channel.peerCount} online
+                      {channel.peerCount} 人在线
                     </>
                   )}
                   {channel.status === "open" && channel.peerCount === 1 && (
-                    <span className="text-yellow-600"> · nobody will see your post!</span>
+                    <span className="text-yellow-600"> · 目前没有其他人会看到你的消息！</span>
                   )}
                 </span>
               }
@@ -194,12 +194,12 @@ export function LivePaste({ config }: { config: Env }) {
               endContent={
                 <div className="flex items-center">
                   <CopyWidget getCopyContent={() => channelUrl} />
-                  <QRCodeWidget label="Channel link" getContent={() => channelUrl} />
+                  <QRCodeWidget label="频道链接" getContent={() => channelUrl} />
                 </div>
               }
             />
             <Button variant="ghost" onPress={onNewChannel} className="shrink-0">
-              New Channel
+              新建频道
             </Button>
           </div>
           {channel.error && <p className="mt-2 text-sm text-danger">{channel.error}</p>}
@@ -207,7 +207,7 @@ export function LivePaste({ config }: { config: Env }) {
         <Divider />
         <CardBody className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <Input
-            label="Nickname"
+            label="昵称"
             value={nickname}
             onValueChange={setNickname}
             maxLength={64}
@@ -217,8 +217,8 @@ export function LivePaste({ config }: { config: Env }) {
                 isIconOnly
                 size="sm"
                 variant="light"
-                aria-label="Roll a new nickname"
-                title="Roll a new nickname"
+                aria-label="换一个昵称"
+                title="换一个昵称"
                 className="focus:ring-0 hover:bg-default-200"
                 onPress={() => setNickname(genNickname())}
               >
@@ -228,10 +228,10 @@ export function LivePaste({ config }: { config: Env }) {
           />
           <div className="flex flex-wrap items-center justify-end gap-3">
             {isDraftTooLarge && (
-              <span className="text-xs text-danger">Too large (max {formatSize(LIVE_MAX_BODY_BYTES)})</span>
+              <span className="text-xs text-danger">过大（上限 {formatSize(LIVE_MAX_BODY_BYTES)})</span>
             )}
             <Button onPress={onSend} isDisabled={!canSend} title="Ctrl+Enter">
-              {isSending ? "Posting" : "Post"}
+              {isSending ? "发送中" : "发送"}
             </Button>
           </div>
         </CardBody>
@@ -242,12 +242,12 @@ export function LivePaste({ config }: { config: Env }) {
   const posts = (
     <div className="flex flex-col gap-3 mx-2 lg:mx-0 mt-4 mb-4">
       {channel.messages.length === 0 ? (
-        <p className="text-center text-default-500 my-8">No posts yet. Share the link and start posting.</p>
+        <p className="text-center text-default-500 my-8">还没有消息。分享链接，开始发言吧。</p>
       ) : (
         <div className="flex items-center justify-between mx-2">
-          <h2 className="text-xl">Posts</h2>
-          <Button size="sm" variant="light" onPress={channel.clear} title="Remove all posts from this page">
-            Clear posts
+          <h2 className="text-xl">消息</h2>
+          <Button size="sm" variant="light" onPress={channel.clear} title="从本页移除所有消息">
+            清空消息
           </Button>
         </div>
       )}
@@ -261,11 +261,11 @@ export function LivePaste({ config }: { config: Env }) {
     <footer className="px-3 my-4 text-center">
       <p>
         <Link href={`${config.DEPLOY_URL}/doc/tos`} className={`d-inline-block ${tst}`}>
-          Terms & Conditions
+          服务条款
         </Link>
         {" / "}
         <Link href={config.REPO} className={`d-inline-block ${tst}`}>
-          Repository
+          源码仓库
         </Link>
       </p>
     </footer>

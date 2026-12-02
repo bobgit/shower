@@ -76,7 +76,7 @@ export function QRCodeWidget({ className, label, getContent, ...rest }: QRCodeWi
           )}
           <ModalFooter>
             <Button variant="solid" onPress={onClose}>
-              Close
+              关闭
             </Button>
           </ModalFooter>
         </ModalContent>

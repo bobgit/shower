@@ -44,7 +44,7 @@ export function DisplayPaste({ config }: { config: Env }) {
     try {
       const resp = await fetch(pasteUrl)
       if (!resp.ok) {
-        await handleFailedResp("Failed to Fetch Paste", resp)
+        await handleFailedResp("拉取内容失败", resp)
         return
       }
       const scheme: EncryptionScheme | null = resp.headers.get("X-PB-Encryption-Scheme") as EncryptionScheme | null
@@ -79,15 +79,15 @@ export function DisplayPaste({ config }: { config: Env }) {
         try {
           key = await decodeKey(scheme, keyString)
         } catch (err) {
-          showModal("Invalid decryption key", (err as Error).message)
+          showModal("解密密钥无效", (err as Error).message)
           return
         }
         const decrypted = await decrypt(scheme, key, respBytes)
         if (!decrypted) {
           showModal(
-            "Decryption failed",
-            "Could not decrypt the paste with the provided key. The URL fragment may be wrong, " +
-              "or the paste has been replaced or corrupted.",
+            "解密失败",
+            "无法用提供的密钥解密。链接中的片段可能有误，" +
+              "或者内容已被替换或损坏。",
           )
           return
         }
@@ -99,7 +99,7 @@ export function DisplayPaste({ config }: { config: Env }) {
         setGuessedEncoding(encoding)
       }
     } catch (e) {
-      showModal(`Error on fetching ${pasteUrl}`, (e as Error).toString())
+      showModal(`拉取 ${pasteUrl} 失败`, (e as Error).toString())
       console.error(e)
     } finally {
       setIsLoading(false)

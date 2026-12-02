@@ -77,7 +77,7 @@ export function LivePostCard({ msg, isOwn, ...rest }: LivePostCardProps) {
       <CardHeader className="flex items-center justify-between gap-2 pb-0">
         <div className="text-sm min-w-0 truncate" title={msg.filename}>
           <b>{msg.author}</b>
-          {isOwn && <span className="text-default-500"> (you)</span>}
+          {isOwn && <span className="text-default-500">（你）</span>}
           <span className="text-default-500"> · {new Date(msg.ts).toLocaleString()}</span>
           {msg.filename && <span className="text-default-500"> · {msg.filename}</span>}
           {msg.kind === "file" && <span className="text-default-500"> ({formatSize(msg.body.length)})</span>}
@@ -92,20 +92,20 @@ export function LivePostCard({ msg, isOwn, ...rest }: LivePostCardProps) {
               className="focus:ring-0 hover:bg-default-200"
               onPress={() => setShowRendered(!showRendered)}
             >
-              {showRendered ? "Raw" : "Rendered"}
+              {showRendered ? "原文" : "渲染"}
             </Button>
           )}
           {showText && (
-            <Tooltip content="Copy to clipboard">
+            <Tooltip content="复制到剪贴板">
               <CopyWidget getCopyContent={() => text} />
             </Tooltip>
           )}
-          <Tooltip content="Download as file">
+          <Tooltip content="下载为文件">
             <Button
               isIconOnly
               size="sm"
               variant="light"
-              aria-label="Download"
+              aria-label="下载"
               className="focus:ring-0 hover:bg-default-200"
               onPress={() => download(msg)}
             >
@@ -121,14 +121,14 @@ export function LivePostCard({ msg, isOwn, ...rest }: LivePostCardProps) {
           ) : showText ? (
             <CodeView content={text} lang={msg.lang} />
           ) : mediaKind && mediaUrl ? (
-            <MediaElement kind={mediaKind} src={mediaUrl} name={msg.filename || "attachment"} />
+            <MediaElement kind={mediaKind} src={mediaUrl} name={msg.filename || "附件"} />
           ) : (
             <div className="py-6 text-center">
               {isTextual && (
-                <p className="mb-1 text-default-500">Too large to display ({formatSize(msg.body.length)})</p>
+                <p className="mb-1 text-default-500">过大无法显示（{formatSize(msg.body.length)})</p>
               )}
               <button className="text-primary cursor-pointer" onClick={() => download(msg)}>
-                Download {msg.filename || "file"}
+                下载 {msg.filename || "文件"}
               </button>
             </div>
           )}

@@ -1,62 +1,59 @@
-# Pastebin Worker
+# 粘贴板 Worker
 
-A pastebin running on Cloudflare Workers. Visit {{BASE_URL}} in a browser for the full UI, or use
-`curl` from the terminal.
+一个运行在 Cloudflare Workers 上的粘贴板。用浏览器打开 {{BASE_URL}} 可以看到完整界面，也可以在终端里用
+`curl` 操作。
 
-## Quick start
+## 快速开始
 
 ```shell
-$ curl -Fc='hello, world' {{BASE_URL}}        # upload text
-$ curl -Fc=@file.txt      {{BASE_URL}}        # upload a file
-$ echo 'hello' | curl -Fc=@- {{BASE_URL}}     # upload from stdin
+$ curl -Fc='hello, world' {{BASE_URL}}        # 上传文本
+$ curl -Fc=@file.txt      {{BASE_URL}}        # 上传文件
+$ echo 'hello' | curl -Fc=@- {{BASE_URL}}     # 从标准输入上传
 ```
 
-The response includes a `url` to share and a `manageUrl` for updates and
-deletion.
+返回结果里有可用于分享的 `url`，以及用于更新和删除的 `manageUrl`。
 
-## Command-line client
+## 命令行客户端
 
-`pb` encrypts pastes on the client by default, remembers the password and key
-of each upload, and splits large files. It needs `python3` (>= 3.9) with
-`requests`, and `cryptography` for encryption.
+`pb` 默认在客户端加密内容，会记住每次上传的密码和密钥，并支持大文件分片。它需要 `python3`（>= 3.9）以及
+`requests`，加密功能还需要 `cryptography`。
 
 ```shell
 $ curl --create-dirs -o ~/.local/bin/pb {{BASE_URL}}/cli/pb && chmod +x ~/.local/bin/pb
 $ pb -h
 ```
 
-Upload with `pb p` (short for `pb post`) and fetch with `pb g` (`pb get`):
+用 `pb p`（即 `pb post`）上传，用 `pb g`（即 `pb get`）获取：
 
 ```shell
-$ pb p -c 'hello, world'          # upload text, encrypted
-$ pb p panty.jpg                  # upload a file, stored with its filename
-$ echo 'hello' | pb p -e 2h       # upload from stdin, expiring in 2 hours
-$ pb p -u -c 'kawaii'             # upload without encryption, readable with plain curl
-$ pb g sCMi                       # print a paste, decrypted with the key from history
-$ pb g {{BASE_URL}}/d/sCMi#<key>  # any paste URL works; the endpoint and key come from it
-$ pb g sCMi --save                # save it under the server-provided filename
+$ pb p -c 'hello, world'          # 上传文本，加密
+$ pb p panty.jpg                  # 上传文件，保留文件名
+$ echo 'hello' | pb p -e 2h       # 从标准输入上传，2 小时后过期
+$ pb p -u -c 'kawaii'             # 不加密上传，可直接用 curl 读取
+$ pb g sCMi                       # 获取内容，用历史记录里的密钥解密
+$ pb g {{BASE_URL}}/d/sCMi#<key>  # 任意粘贴链接都可以，接口地址和密钥从链接里解析
+$ pb g sCMi --save                # 按服务端提供的文件名保存
 ```
 
-An encrypted upload prints a `decryptionUrl` next to `url`: share that one,
-since the key after `#` never reaches the server and `url` alone returns only
-ciphertext. `pb -h` lists `update`, `delete`, `list` and the other options.
+加密上传会在 `url` 之外额外返回 `decryptionUrl`：请分享后者，因为 `#` 之后的密钥不会发送到服务器，单独用
+`url` 只能拿到密文。`pb -h` 会列出 `update`、`delete`、`list` 等全部子命令。
 
-## More Docs
+## 更多文档
 
-Usage
+用法
 
 ```shell
-$ curl {{BASE_URL}}/doc/curl.md           # comprehensive curl usage
-$ curl {{BASE_URL}}/doc/api.md            # HTTP API reference
-$ curl {{BASE_URL}}/doc/skill.md          # AI agent skill (concise, ready to feed into a coding agent)
+$ curl {{BASE_URL}}/doc/curl.md           # curl 完整用法
+$ curl {{BASE_URL}}/doc/api.md            # HTTP API 参考
+$ curl {{BASE_URL}}/doc/skill.md          # AI 智能体技能说明（简洁，可直接喂给编码助手）
 ```
 
-Details
+细节
 
 ```shell
-$ curl {{BASE_URL}}/doc/paste-crypto.md   # cryptography of encrypted pastes
-$ curl {{BASE_URL}}/doc/live-crypto.md    # cryptography of the live pastebin
-$ curl {{BASE_URL}}/doc/tos.md            # terms of service
+$ curl {{BASE_URL}}/doc/paste-crypto.md   # 加密粘贴的密码学实现
+$ curl {{BASE_URL}}/doc/live-crypto.md    # 实时粘贴的密码学实现
+$ curl {{BASE_URL}}/doc/tos.md            # 服务条款
 ```
 
-Source: {{REPO}}
+源码：{{REPO}}
